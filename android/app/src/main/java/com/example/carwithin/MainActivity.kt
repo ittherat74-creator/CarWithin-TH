@@ -52,7 +52,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -187,7 +186,7 @@ class MainActivity : ComponentActivity() {
     }
     private val thinkerRidePermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (ThinkerRideBle.hasPermissions(this, scan = true)) projection?.scanThinkerRide()
-        else android.widget.Toast.makeText(this, "请允许仪表蓝牙扫描权限", android.widget.Toast.LENGTH_SHORT).show()
+        else android.widget.Toast.makeText(this, uiText("请允许仪表蓝牙扫描权限"), android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun scanThinkerRide() {
@@ -203,10 +202,10 @@ class MainActivity : ComponentActivity() {
         pendingEasyConnBleShowAll = false
         if (connectTarget != null) {
             if (EasyConnBleLink.hasPermissions(this, scan = false)) projection?.connectEasyConnBle(connectTarget)
-            else android.widget.Toast.makeText(this, "请允许蓝牙与附近 Wi-Fi 设备权限", android.widget.Toast.LENGTH_SHORT).show()
+            else android.widget.Toast.makeText(this, uiText("请允许蓝牙与附近 Wi-Fi 设备权限"), android.widget.Toast.LENGTH_SHORT).show()
         } else {
             if (EasyConnBleLink.hasPermissions(this, scan = true)) projection?.scanEasyConnBle(showAll)
-            else android.widget.Toast.makeText(this, "请允许蓝牙与附近 Wi-Fi 设备权限", android.widget.Toast.LENGTH_SHORT).show()
+            else android.widget.Toast.makeText(this, uiText("请允许蓝牙与附近 Wi-Fi 设备权限"), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -254,7 +253,7 @@ class MainActivity : ComponentActivity() {
             else if (pair != null) projection?.vehicleBle?.pair(pair)
         } else {
             projection?.record("请在应用权限中允许九号车辆蓝牙访问")
-            android.widget.Toast.makeText(this, "请允许九号车辆蓝牙权限", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(this, uiText("请允许九号车辆蓝牙权限"), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -278,6 +277,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ThaiText.init(this)
         fullAmapEnabled = Build.VERSION.SDK_INT >= 29 && navigationPreferences.getBoolean("full_amap", false)
         enableEdgeToEdge()
         val savedHost = hostPreferences.getString("carlife_host", null)
@@ -687,6 +687,12 @@ class MainActivity : ComponentActivity() {
                                         Setting(Icons.Outlined.Build, Indigo, "诊断与实验") { page = Page.DIAGNOSTICS }
                                         Rule()
                                         Setting(Icons.Outlined.Info, Blue, "关于", BuildConfig.VERSION_NAME) { page = Page.ABOUT }
+                                    }
+                                    Group("ภาษา / 语言") {
+                                        Setting(Icons.Outlined.Info, Indigo, "ภาษา / 语言", if (ThaiText.enabled) "ไทย" else "中文") {
+                                            ThaiText.setEnabled(this@MainActivity, !ThaiText.enabled)
+                                            recreate()
+                                        }
                                     }
                                 }
                                 Page.ABOUT -> {
@@ -1338,7 +1344,7 @@ class MainActivity : ComponentActivity() {
 
     private fun open(url: String, action: String = Intent.ACTION_VIEW) {
         runCatching { startActivity(Intent(action).apply { if (url.isNotEmpty()) data = android.net.Uri.parse(url) }) }
-            .onFailure { android.widget.Toast.makeText(this, "找不到可打开此链接的应用", android.widget.Toast.LENGTH_SHORT).show() }
+            .onFailure { android.widget.Toast.makeText(this, uiText("找不到可打开此链接的应用"), android.widget.Toast.LENGTH_SHORT).show() }
     }
 
 

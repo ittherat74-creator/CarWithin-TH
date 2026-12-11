@@ -281,6 +281,7 @@ class ProjectionService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        ThaiText.init(this)
 
         val savedName = settings.getString("model", null)
         val savedModel = if (savedName == "PHONE") InstrumentModel.BROWSER
@@ -338,7 +339,7 @@ class ProjectionService : Service() {
             }
         })
         val notifications = getSystemService(NotificationManager::class.java)
-        notifications.createNotificationChannel(NotificationChannel(CHANNEL, "投屏会话", NotificationManager.IMPORTANCE_LOW))
+        notifications.createNotificationChannel(NotificationChannel(CHANNEL, uiText("投屏会话"), NotificationManager.IMPORTANCE_LOW))
         batteryCard.setReadingEnabled(batteryEnabledState.value, batteryDeviceState.value?.name)
         if (batteryEnabledState.value && NinebotVehicleBle.permissions(true).all {
                 checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -1004,7 +1005,7 @@ class ProjectionService : Service() {
         val notification = Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_menu_slideshow)
             .setContentTitle("CarWithin")
-            .setContentText("车联会话运行中")
+            .setContentText(uiText("车联会话运行中"))
             .setContentIntent(open)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, "停止", stop).build())

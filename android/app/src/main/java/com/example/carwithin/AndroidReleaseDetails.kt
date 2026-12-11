@@ -226,7 +226,7 @@ private val inlineStyle = Regex("""\*\*(.+?)\*\*|`([^`]+)`""")
 
 @Composable
 private fun ReleaseNotes(notes: String) {
-    val lines = remember(notes) { notes.ifBlank { "暂无发布说明" }.lines().map(String::trim).filter(String::isNotEmpty) }
+    val lines = remember(notes) { notes.ifBlank { uiText("暂无发布说明") }.lines().map(String::trim).filter(String::isNotEmpty) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         lines.forEach { line ->
             val heading = noteHeading.find(line)

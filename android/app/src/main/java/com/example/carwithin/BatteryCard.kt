@@ -168,7 +168,7 @@ internal fun drawBatteryCard(canvas: Canvas, paint: Paint, frame: BatteryCardFra
     }
     val margin = minOf(maxOf(6f, width * 0.007f), minOf(width, height) / 4)
     paint.typeface = Typeface.DEFAULT
-    val referenceWidth = lines.maxOf { (line, scale) -> paint.textSize = 18f * scale; paint.measureText(line) } + 28
+    val referenceWidth = lines.maxOf { (line, scale) -> paint.textSize = 18f * scale; paint.measureText(uiText(line)) } + 28
     val referenceHeight = lines.sumOf { (it.second * 25).toDouble() }.toFloat() + 20
     val availableWidth = width - 2 * margin
     val availableHeight = height - 2 * margin
@@ -188,7 +188,7 @@ internal fun drawBatteryCard(canvas: Canvas, paint: Paint, frame: BatteryCardFra
         paint.color = Color.WHITE
         paint.textSize = 18f * scale
         baseline += 18f * scale
-        canvas.drawText(line, 14f, baseline, paint)
+        canvas.drawText(uiText(line), 14f, baseline, paint)
         baseline += 7f * scale
     }
     canvas.restore()
