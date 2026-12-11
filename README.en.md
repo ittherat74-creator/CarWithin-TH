@@ -1,6 +1,6 @@
 # CarWithin
 
-**English** · [简体中文](README.md) · [Website & Compatibility](https://www.carwithin.top/)
+**English** · [简体中文](README.md) · [ภาษาไทย](README.th.md) · [Website & Compatibility](https://www.carwithin.top/)
 
 [![Platform: iOS 16.0+](https://img.shields.io/badge/iOS-16.0%2B-blue)](#download-and-install) [![Status: released](https://img.shields.io/badge/status-released-brightgreen)](#quick-start) [![Release](https://img.shields.io/github/v/release/xmz28/CarWithin?label=release)](https://github.com/xmz28/CarWithin/releases/tag/v1.1.1)
 

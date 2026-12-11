@@ -1,39 +1,102 @@
 {
   "sourceLanguage": "en",
   "strings": {
-  "Battery status": {
-    "localizations": {
-      "zh-Hans": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "电池状态"
+    "Battery status": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电池状态"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สถานะแบตเตอรี่"
+          }
+        }
+      }
+    },
+    "Waiting for battery data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待电池数据"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังรอข้อมูลแบตเตอรี่"
+          }
+        }
+      }
+    },
+    "Waiting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待数据"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังรอ"
+          }
+        }
+      }
+    },
+    "CarPlay video active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CarPlay 画面已就绪"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CarPlay กำลังแสดงภาพ"
+          }
+        }
+      }
+    },
+    "Connecting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接中"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังเชื่อมต่อ"
+          }
+        }
+      }
+    },
+    "Reconnecting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重连中"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังเชื่อมต่อใหม่"
+          }
         }
       }
     }
-  },
-  "Waiting for battery data": {
-    "localizations": {
-      "zh-Hans": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "等待电池数据"
-        }
-      }
-    }
-  },
-  "Waiting": {
-    "localizations": {
-      "zh-Hans": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "等待数据"
-        }
-      }
-    }
-  },
-    "CarPlay video active": { "localizations": { "zh-Hans": { "stringUnit": { "state": "translated", "value": "CarPlay 画面已就绪" } } } },
-    "Connecting": { "localizations": { "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接中" } } } },
-    "Reconnecting": { "localizations": { "zh-Hans": { "stringUnit": { "state": "translated", "value": "重连中" } } } }
   },
   "version": "1.0"
 }

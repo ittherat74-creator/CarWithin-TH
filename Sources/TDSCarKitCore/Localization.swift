@@ -4,8 +4,16 @@ import Foundation
 public enum CarWithinLanguage {
     static let argumentPattern = try! NSRegularExpression(pattern: #"\{([0-9]+)\}"#)
 
+    /// True for every UI language except Simplified Chinese. Resources that only
+    /// exist in Chinese and English (receiver page, release notes) fall back to
+    /// English for other languages such as Thai.
     public static var isEnglish: Bool {
-        Bundle.main.preferredLocalizations.first?.hasPrefix("en") == true
+        Bundle.main.preferredLocalizations.first?.hasPrefix("zh") != true
+    }
+
+    /// True when the app is running with the Thai localization.
+    public static var isThai: Bool {
+        Bundle.main.preferredLocalizations.first?.hasPrefix("th") == true
     }
 }
 
